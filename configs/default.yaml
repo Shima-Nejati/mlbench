@@ -1,0 +1,60 @@
+datasets:
+  - name: iris
+    source: sklearn
+    task: classification
+
+  - name: titanic
+    source: seaborn
+    task: classification
+
+  - name: adult_income
+    source: openml
+    task: classification
+
+models:
+  - name: LogisticRegression
+    enabled: true
+    params:
+      max_iter: 1000
+
+  - name: RandomForest
+    enabled: true
+    params:
+      n_estimators: 100
+      random_state: 42
+
+  - name: XGBoost
+    enabled: true
+    params:
+      n_estimators: 100
+      random_state: 42
+      eval_metric: logloss
+      verbosity: 0
+
+  - name: LightGBM
+    enabled: true
+    params:
+      n_estimators: 100
+      random_state: 42
+      verbosity: -1
+
+  - name: MLP
+    enabled: true
+    params:
+      hidden_layer_sizes: [128, 64]
+      max_iter: 300
+      random_state: 42
+
+metrics:
+  - accuracy
+  - f1
+  - roc_auc
+
+evaluation:
+  test_size: 0.2
+  random_state: 42
+  cross_val_folds: 5
+
+output:
+  results_csv: reports/results.csv
+  report_md: reports/report.md
